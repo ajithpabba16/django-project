@@ -1,0 +1,35 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white text-center">
+        <h3 class="mb-0">Login</h3>
+      </div>
+      <div class="card-body p-4">
+        <!-- Login form: authenticates user by username and password -->
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                {% for error in field.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              {% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-warning w-100 fw-bold mt-2">Login</button>
+        </form>
+        <hr>
+        <p class="text-center mb-0">Don't have an account? <a href="{% url 'myapp:register' %}">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

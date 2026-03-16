@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Django dev server",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["django_een1037_starter_project/manage.py", "runserver", "0.0.0.0:8000"],
+      "port": 8000
+    },
+    {
+      "name": "Docker Compose (Django + PostgreSQL)",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "-f", "django_een1037_starter_project/docker-compose.yml", "up", "--build"],
+      "port": 8000
+    }
+  ]
+}

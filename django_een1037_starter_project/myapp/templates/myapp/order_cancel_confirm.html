@@ -1,0 +1,30 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Cancel Order{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card border-danger">
+      <div class="card-header bg-danger text-white">Cancel Order #{{ order.id }}</div>
+      <div class="card-body">
+        <p>Are you sure you want to cancel this order?</p>
+        <ul>
+          {% for item in order.items.all %}
+            <li>{{ item.quantity }}× {{ item.menu_item.name }}</li>
+          {% endfor %}
+        </ul>
+        <p class="fw-bold">Total: £{{ order.total_price }}</p>
+        <!-- DELETE form: removes the Order and its OrderItems from the database -->
+        <form method="post">
+          {% csrf_token %}
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Yes, Cancel Order</button>
+            <a href="{% url 'myapp:order_list' %}" class="btn btn-outline-secondary">Go Back</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

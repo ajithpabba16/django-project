@@ -1,0 +1,71 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}{% if user.is_staff %}All Orders{% else %}My Orders{% endif %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>{% if user.is_staff %}All Orders{% else %}My Orders{% endif %}</h1>
+  <a href="{% url 'myapp:order_place' %}" class="btn btn-warning">+ New Order</a>
+</div>
+
+{% if orders %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Order #</th>
+          {% if user.is_staff %}<th>Customer</th>{% endif %}
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td><strong>#{{ order.id }}</strong></td>
+            {% if user.is_staff %}
+              <td>{{ order.user.username }}</td>
+            {% endif %}
+            <td>
+              <ul class="list-unstyled mb-0">
+                {% for item in order.items.all %}
+                  <li class="small">{{ item.quantity }}× {{ item.menu_item.name }}</li>
+                {% endfor %}
+              </ul>
+            </td>
+            <td>£{{ order.total_price }}</td>
+            <td>
+              <!-- Status badge with colour based on current status -->
+              <span class="badge
+                {% if order.status == 'pending' %}bg-secondary
+                {% elif order.status == 'confirmed' %}bg-primary
+                {% elif order.status == 'ready' %}bg-success
+                {% elif order.status == 'completed' %}bg-dark
+                {% else %}bg-danger{% endif %}">
+                {{ order.get_status_display }}
+              </span>
+            </td>
+            <td class="small text-muted">{{ order.created|date:"d M Y H:i" }}</td>
+            <td>
+              {% if user.is_staff %}
+                <!-- Staff can update order status -->
+                <a href="{% url 'myapp:order_update_status' order.id %}" class="btn btn-sm btn-outline-primary me-1">Update Status</a>
+              {% endif %}
+              {% if order.status == 'pending' %}
+                <a href="{% url 'myapp:order_cancel' order.id %}" class="btn btn-sm btn-outline-danger">Cancel</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    No orders yet. <a href="{% url 'myapp:order_place' %}">Place your first order!</a>
+  </div>
+{% endif %}
+{% endblock %}

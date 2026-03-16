@@ -1,0 +1,25 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Delete Menu Item{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card border-danger">
+      <div class="card-header bg-danger text-white">Confirm Delete</div>
+      <div class="card-body">
+        <p>Are you sure you want to remove <strong>{{ item.name }}</strong> (£{{ item.price }}) from the menu?</p>
+        <p class="text-muted small">This action cannot be undone.</p>
+        <!-- DELETE form: removes the MenuItem from the database -->
+        <form method="post">
+          {% csrf_token %}
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'myapp:menu_list' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

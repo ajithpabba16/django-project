@@ -1,0 +1,61 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Menu{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Our Menu</h1>
+  <!-- Staff-only button to add new items -->
+  {% if user.is_staff %}
+    <a href="{% url 'myapp:menu_add' %}" class="btn btn-success">+ Add Menu Item</a>
+  {% endif %}
+</div>
+
+{% if categories %}
+  {% for category in categories %}
+    <h3 class="mt-4 border-bottom pb-2">{{ category.name }}</h3>
+    {% if category.description %}
+      <p class="text-muted">{{ category.description }}</p>
+    {% endif %}
+
+    {% if category.items.all %}
+      <div class="row">
+        {% for item in category.items.all %}
+          <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm {% if not item.available %}opacity-50{% endif %}">
+              <div class="card-body">
+                <h5 class="card-title">{{ item.name }}</h5>
+                <p class="card-text text-muted">{{ item.description }}</p>
+                <p class="fw-bold text-warning mb-1">£{{ item.price }}</p>
+                {% if not item.available %}
+                  <span class="badge bg-secondary">Unavailable</span>
+                {% endif %}
+              </div>
+              {% if user.is_staff %}
+                <!-- Staff edit/delete controls shown inline on each card -->
+                <div class="card-footer d-flex gap-2">
+                  <a href="{% url 'myapp:menu_edit' item.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                  <a href="{% url 'myapp:menu_delete' item.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted fst-italic">No items in this category yet.</p>
+    {% endif %}
+  {% endfor %}
+{% else %}
+  <div class="alert alert-info">
+    No menu categories yet.
+    {% if user.is_staff %}Add one from the <a href="/admin/">admin panel</a>.{% endif %}
+  </div>
+{% endif %}
+
+{% if user.is_authenticated %}
+  <div class="text-center mt-5">
+    <a href="{% url 'myapp:order_place' %}" class="btn btn-warning btn-lg">Place an Order</a>
+  </div>
+{% endif %}
+{% endblock %}

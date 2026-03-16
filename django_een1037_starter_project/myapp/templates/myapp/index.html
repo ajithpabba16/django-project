@@ -1,0 +1,72 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block container_class %}p-0{% endblock %}
+
+{% block content %}
+<!-- Hero section matching Assignment 1 design -->
+<section class="hero py-5 text-center text-white bg-dark">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Fresh Coffee. Warm Vibes.</h1>
+    <p class="lead">Order your favourite brew online and pick it up hot ☕</p>
+    <a href="{% url 'myapp:menu_list' %}" class="btn btn-warning btn-lg mt-3 me-2">View Menu</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'myapp:order_place' %}" class="btn btn-outline-light btn-lg mt-3">Order Now</a>
+    {% else %}
+      <a href="{% url 'myapp:register' %}" class="btn btn-outline-light btn-lg mt-3">Sign Up to Order</a>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Why section matching Assignment 1 -->
+<section class="container my-5">
+  <h2 class="text-center mb-4">Why THE COFFEE CUP?</h2>
+  <div class="row text-center">
+    <div class="col-md-4 mb-3">
+      <h5>☕ Premium Beans</h5>
+      <p>Freshly roasted beans from local farmers, brewed to perfection every time.</p>
+    </div>
+    <div class="col-md-4 mb-3">
+      <h5>⚡ Fast Service</h5>
+      <p>Quick order &amp; pickup — order online and skip the queue entirely.</p>
+    </div>
+    <div class="col-md-4 mb-3">
+      <h5>🌿 Eco Friendly</h5>
+      <p>We use recyclable cups and sustainable packaging for every order.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Featured menu items pulled from the database -->
+{% if featured_items %}
+<section class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Popular Items</h2>
+    <div class="row">
+      {% for item in featured_items %}
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ item.name }}</h5>
+              <p class="card-text text-muted">{{ item.description }}</p>
+              <p class="card-text fw-bold text-warning">£{{ item.price }}</p>
+            </div>
+            <div class="card-footer">
+              {% if user.is_authenticated %}
+                <a href="{% url 'myapp:order_place' %}" class="btn btn-warning btn-sm">Order Now</a>
+              {% else %}
+                <a href="{% url 'myapp:login' %}" class="btn btn-outline-secondary btn-sm">Login to Order</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-3">
+      <a href="{% url 'myapp:menu_list' %}" class="btn btn-outline-dark">See Full Menu</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

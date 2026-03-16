@@ -1,0 +1,170 @@
+[
+    {
+        "model": "auth.user",
+        "pk": 1,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$IzWUgbYDYKx8LwmgEsNDw2$YZhbiG6VeaR5htJAzda33bIvr7oYzOXgEVwprv1S2yc=",
+            "last_login": "2025-03-29T21:44:21.119Z",
+            "is_superuser": true,
+            "username": "admin",
+            "first_name": "",
+            "last_name": "",
+            "email": "admin@localhost",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-03-29T21:44:10.467Z",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 2,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$IzWUgbYDYKx8LwmgEsNDw2$YZhbiG6VeaR5htJAzda33bIvr7oYzOXgEVwprv1S2yc=",
+            "last_login": null,
+            "is_superuser": false,
+            "username": "testuser",
+            "first_name": "Test",
+            "last_name": "User",
+            "email": "test@coffeecup.com",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2025-03-29T21:44:10.467Z",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "myapp.userprofile",
+        "pk": 1,
+        "fields": {
+            "user": 2,
+            "phone": "07700 900123",
+            "address": "1 Coffee Lane, London"
+        }
+    },
+    {
+        "model": "myapp.blogpost",
+        "pk": 4,
+        "fields": {
+            "title": "Welcome to The Coffee Cup",
+            "content": "We are excited to launch our new online ordering system! Browse the menu and place your order in seconds.",
+            "image": "myapp_upload/newspaper.jpg",
+            "created": "2025-03-29T21:45:49Z",
+            "last_edited": "2025-03-29T21:46:51Z"
+        }
+    },
+    {
+        "model": "myapp.category",
+        "pk": 1,
+        "fields": {
+            "name": "Hot Drinks",
+            "description": "Freshly brewed espresso-based drinks and teas."
+        }
+    },
+    {
+        "model": "myapp.category",
+        "pk": 2,
+        "fields": {
+            "name": "Cold Drinks",
+            "description": "Iced coffees and cold brews to cool you down."
+        }
+    },
+    {
+        "model": "myapp.category",
+        "pk": 3,
+        "fields": {
+            "name": "Pastries",
+            "description": "Freshly baked goods made in-house every morning."
+        }
+    },
+    {
+        "model": "myapp.menuitem",
+        "pk": 1,
+        "fields": {
+            "category": 1,
+            "name": "Espresso",
+            "description": "A rich, full-bodied shot of premium espresso.",
+            "price": "2.50",
+            "available": true
+        }
+    },
+    {
+        "model": "myapp.menuitem",
+        "pk": 2,
+        "fields": {
+            "category": 1,
+            "name": "Flat White",
+            "description": "Double espresso with velvety steamed milk.",
+            "price": "3.20",
+            "available": true
+        }
+    },
+    {
+        "model": "myapp.menuitem",
+        "pk": 3,
+        "fields": {
+            "category": 1,
+            "name": "Cappuccino",
+            "description": "Espresso, steamed milk and a thick layer of foam.",
+            "price": "3.00",
+            "available": true
+        }
+    },
+    {
+        "model": "myapp.menuitem",
+        "pk": 4,
+        "fields": {
+            "category": 1,
+            "name": "Latte",
+            "description": "Smooth espresso with plenty of steamed milk.",
+            "price": "3.50",
+            "available": true
+        }
+    },
+    {
+        "model": "myapp.menuitem",
+        "pk": 5,
+        "fields": {
+            "category": 2,
+            "name": "Iced Latte",
+            "description": "Chilled espresso with cold milk over ice.",
+            "price": "4.00",
+            "available": true
+        }
+    },
+    {
+        "model": "myapp.menuitem",
+        "pk": 6,
+        "fields": {
+            "category": 2,
+            "name": "Cold Brew",
+            "description": "Slow-steeped for 24 hours for a smooth, bold taste.",
+            "price": "4.50",
+            "available": true
+        }
+    },
+    {
+        "model": "myapp.menuitem",
+        "pk": 7,
+        "fields": {
+            "category": 3,
+            "name": "Croissant",
+            "description": "Buttery, flaky croissant baked fresh each morning.",
+            "price": "2.20",
+            "available": true
+        }
+    },
+    {
+        "model": "myapp.menuitem",
+        "pk": 8,
+        "fields": {
+            "category": 3,
+            "name": "Blueberry Muffin",
+            "description": "Soft muffin loaded with fresh blueberries.",
+            "price": "2.50",
+            "available": true
+        }
+    }
+]

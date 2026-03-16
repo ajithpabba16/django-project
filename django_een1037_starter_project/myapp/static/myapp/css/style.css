@@ -1,0 +1,24 @@
+/* THE COFFEE CUP - Custom styles (Bootstrap 5 handles the heavy lifting) */
+
+/* Hero section on the homepage */
+.hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #3d2b1f 100%);
+    padding: 80px 20px;
+}
+
+/* Footer pinned to bottom of viewport content */
+.footer {
+    border-top: 2px solid #f0ad4e;
+}
+
+/* Keep Bootstrap form controls working inside custom card layouts */
+.form-error {
+    color: #dc3545;
+    font-size: 0.875em;
+}
+
+/* Slight shadow on menu cards on hover */
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    transition: box-shadow 0.2s ease;
+}

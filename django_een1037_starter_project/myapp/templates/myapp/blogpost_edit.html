@@ -1,0 +1,39 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Edit: {{ blogpost.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h1>Editing: {{ blogpost.title }}</h1>
+    <form action="{% url 'myapp:blogpost_edit' blogpost.id %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {% if edit_blogpost_form.non_field_errors %}
+        <div class="alert alert-danger">{{ edit_blogpost_form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Content</label>
+        {{ edit_blogpost_form.content }}
+        {% if edit_blogpost_form.content.errors %}
+          <div class="text-danger small">{{ edit_blogpost_form.content.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Image (optional)</label>
+        {{ edit_blogpost_form.image }}
+        {% if edit_blogpost_form.image.errors %}
+          <div class="text-danger small">{{ edit_blogpost_form.image.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{% url 'myapp:blogpost_detail' blogpost.id %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
